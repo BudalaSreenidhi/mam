@@ -1,0 +1,129 @@
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="modern-sidebar">
+
+    <!-- BRAND -->
+    <div class="brand">
+      <div class="brand-icon">🚚</div>
+      <span class="brand-text">LogiTrack</span>
+    </div>
+
+    <!-- USER CARD -->
+    <div class="user-card">
+      <div class="user-avatar">
+        {{ username?.charAt(0) | uppercase }}
+      </div>
+      <div class="user-details">
+        <h4>{{ username }}</h4>
+        <span>{{ roleName }}</span>
+      </div>
+    </div>
+
+    <!-- MENU -->
+    <nav class="menu">
+
+      <!-- BUSINESS -->
+      <ng-container *ngIf="roleName === 'BUSINESS'">
+        <a routerLink="/dashboard/add-cargo" routerLinkActive="active">
+          <span>➕</span>
+          <p>Add Cargo</p>
+        </a>
+
+        <a routerLink="/dashboard/view-business-cargo" routerLinkActive="active">
+          <span>📦</span>
+          <p>View Cargos</p>
+        </a>
+
+        <a routerLink="/dashboard/drivers" routerLinkActive="active">
+          <span>🚚</span>
+          <p>View Drivers</p>
+        </a>
+
+        <a routerLink="/dashboard/profile" routerLinkActive="active">
+          <span>⚙️</span>
+          <p>Profile Settings</p>
+        </a>
+      </ng-container>
+
+      <!-- ADMIN -->
+      <ng-container *ngIf="roleName === 'ADMIN'">
+        <a routerLink="/admin-dashboard/pending-drivers" routerLinkActive="active">
+          <span>⏳</span>
+          <p>Pending Drivers</p>
+        </a>
+
+        <a routerLink="/admin-dashboard/all-drivers" routerLinkActive="active">
+          <span>👥</span>
+          <p>All Drivers</p>
+        </a>
+
+        <a routerLink="/admin-dashboard/statistics" routerLinkActive="active">
+          <span>📊</span>
+          <p>Statistics</p>
+        </a>
+      </ng-container>
+
+      <!-- DRIVER -->
+      <ng-container *ngIf="roleName === 'DRIVER'">
+        <a routerLink="/dashboard/cargo-requests" routerLinkActive="active">
+          <span>📬</span>
+          <p>Cargo Requests</p>
+        </a>
+
+        <a routerLink="/dashboard/assign-cargo" routerLinkActive="active">
+          <span>📦</span>
+          <p>My Cargos</p>
+        </a>
+
+        <a routerLink="/dashboard/update-status" routerLinkActive="active">
+          <span>🔄</span>
+          <p>Update Status</p>
+        </a>
+
+        <a routerLink="/dashboard/profile" routerLinkActive="active">
+          <span>⚙️</span>
+          <p>Profile Settings</p>
+        </a>
+      </ng-container>
+
+      <!-- CUSTOMER -->
+      <ng-container *ngIf="roleName === 'CUSTOMER'">
+        <a routerLink="/dashboard/view-cargo" routerLinkActive="active">
+          <span>🔍</span>
+          <p>Track Cargo</p>
+        </a>
+
+        <a routerLink="/dashboard/profile" routerLinkActive="active">
+          <span>⚙️</span>
+          <p>Profile Settings</p>
+        </a>
+      </ng-container>
+
+    </nav>
+
+    <!-- LOGOUT -->
+    <button class="logout-btn" (click)="logout()">
+      🚪 Logout
+    </button>
+
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="main-area">
+
+    <!-- WELCOME CARD -->
+    <header class="header">
+      <h1>Welcome back, <span>{{ username }}</span> 👋</h1>
+      <p>
+        You are logged in as
+        <span class="role">{{ roleName }}</span>
+      </p>
+    </header>
+
+    <!-- CHILD ROUTES -->
+    <router-outlet></router-outlet>
+
+  </main>
+
+</div>

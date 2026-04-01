@@ -1,0 +1,201 @@
+.status-container {
+  padding: 24px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.page-header {
+  margin-bottom: 20px;
+}
+
+.page-header h2 {
+  font-size: 26px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.page-header p {
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+/* SEARCH */
+.search-card {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.search-card input {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 15px;
+  outline: none;
+}
+
+.search-card input:focus {
+  border-color: #2563eb;
+}
+
+.search-card button {
+  padding: 12px 20px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.search-card button:hover {
+  background: #1e40af;
+}
+
+/* ERROR */
+.error-box {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+/* CARGO CARD */
+.cargo-card {
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* HEADER */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.card-header h3 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* STATUS BADGE */
+.status-badge {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-badge.created {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.status-badge.in_transit {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-badge.delivered {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* DETAILS GRID */
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.details-grid label {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.details-grid p {
+  font-size: 15px;
+  font-weight: 500;
+  color: #111827;
+}
+
+/* TIMELINE - ECOMMERCE STYLE */
+.timeline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 30px;
+  position: relative;
+  padding: 20px 10px;
+  background: #f9fafb;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  right: 10%;
+  height: 4px;
+  background: #d1d5db;
+  z-index: 0;
+  transform: translateY(-50%);
+}
+
+.step {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.step::before {
+  content: '';
+  display: block;
+  margin: 0 auto 8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #d1d5db;
+  border: 2px solid #d1d5db;
+}
+
+.step.completed {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.step.completed::before {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.step.current {
+  color: #111827;
+  font-weight: 600;
+}
+
+.step.current::before {
+  background: white;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px #bfdbfe;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .search-card {
+    flex-direction: column;
+  }
+}
